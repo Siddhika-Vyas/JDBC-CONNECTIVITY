@@ -1,0 +1,65 @@
+import java.sql.*;
+
+public class JdbcDemo {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/college";
+        String username = "root";
+        String password = "root";
+
+        try {
+            // Load MySQL JDBC Driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+            Connection con = DriverManager.getConnection(
+                    url,
+                    username,
+                    password
+            );
+
+            System.out.println("Database Connected");
+
+            // Insert record
+            String insertQuery =
+                    "INSERT INTO student VALUES (?, ?, ?)";
+
+            PreparedStatement ps =
+                    con.prepareStatement(insertQuery);
+
+            ps.setInt(1, 101);
+            ps.setString(2, "Rahul");
+            ps.setString(3, "CSE");
+
+            ps.executeUpdate();
+
+            System.out.println("Record Inserted");
+
+            // Retrieve records
+            Statement st = con.createStatement();
+
+            ResultSet rs =
+                    st.executeQuery("SELECT * FROM student");
+
+            System.out.println("\nStudent Records:");
+
+            while (rs.next()) {
+
+                int id = rs.getInt("id");
+                String name = rs.getString("name");
+                String branch = rs.getString("branch");
+
+                System.out.println(
+                        id + " " + name + " " + branch
+                );
+            }
+
+            // Close connection
+            con.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
